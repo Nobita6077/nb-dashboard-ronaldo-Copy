@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS live_sheet_sync (slot INTEGER PRIMARY KEY CHECK(slot=1), token TEXT NOT NULL, next_at INTEGER NOT NULL);

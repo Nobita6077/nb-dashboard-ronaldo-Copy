@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS sources (
+ id TEXT PRIMARY KEY,
+ url TEXT NOT NULL,
+ data TEXT NOT NULL DEFAULT '[]',
+ updated TEXT,
+ error TEXT
+);
