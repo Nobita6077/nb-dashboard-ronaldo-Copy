@@ -1,0 +1,22 @@
+node_modules/
+dist/
+.wrangler/
+.dev.vars
+.env*
+!.env.example
+*.log
+*.zip
+
+
+# Generated app/build files and local signing material
+public/icons/
+apps/android/.gradle/
+apps/android/local.properties
+apps/android/**/build/
+apps/ios/build/
+apps/ios/*.xcodeproj/
+apps/ios/NBDashboard/Assets.xcassets/
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
