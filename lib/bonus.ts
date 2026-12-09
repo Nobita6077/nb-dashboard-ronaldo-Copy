@@ -1,0 +1,3 @@
+import {counted} from './reporting.ts';
+export type BonusAgency={name:string,deposit:number,withdrawal:number,net:number};
+export function agencyBonuses(rows:{type:string,agency:string,amount:number,bonus:number,revBonus?:number}[]){const agencies=new Map<string,BonusAgency>();for(const r of rows){if(!counted(r))continue;let a=agencies.get(r.agency);if(!a){a={name:r.agency||'Awaiting agency',deposit:0,withdrawal:0,net:0};agencies.set(r.agency,a)}if(r.type==='DEP')a.deposit+=r.bonus||0;else if(r.type==='WDR')a.withdrawal+=Math.abs(r.revBonus??r.bonus??0);a.net=a.deposit-a.withdrawal}return [...agencies.values()].sort((a,b)=>b.deposit-a.deposit||a.name.localeCompare(b.name))}
